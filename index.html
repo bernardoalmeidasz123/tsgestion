@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSGestion · Terra dos Sonhos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero__content">
+            <p class="eyebrow">Terra dos Sonhos</p>
+            <h1>TSGestion</h1>
+            <p>Planeje orçamentos de festas incríveis com cálculos automáticos e exportação em PDF.</p>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="card">
+            <div class="card__header">
+                <h2>Dados da festa</h2>
+                <p>Essas informações aparecerão no topo do seu PDF.</p>
+            </div>
+            <form id="party-form" class="form-grid">
+                <label class="field">
+                    <span>Nome da festa</span>
+                    <input type="text" id="event-name" name="eventName" placeholder="Baile Encantado" required>
+                </label>
+                <label class="field">
+                    <span>Cliente responsável</span>
+                    <input type="text" id="client-name" name="clientName" placeholder="Rainha Celeste" required>
+                </label>
+                <label class="field">
+                    <span>Data do evento</span>
+                    <input type="date" id="event-date" name="eventDate" required>
+                </label>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="card__header">
+                <h2>Itens do orçamento</h2>
+                <p>Adicione tudo o que será utilizado na festa.</p>
+            </div>
+            <form id="item-form" class="item-form">
+                <label class="field stretch">
+                    <span>Descrição do item</span>
+                    <input type="text" id="item-description" placeholder="Bolo temático" required>
+                </label>
+                <label class="field">
+                    <span>Quantidade</span>
+                    <input type="number" id="item-quantity" min="1" step="1" value="1" required>
+                </label>
+                <label class="field">
+                    <span>Valor unitário (R$)</span>
+                    <input type="number" id="item-unit-price" min="0" step="0.01" placeholder="0,00" required>
+                </label>
+                <button type="submit" class="primary">Adicionar item</button>
+            </form>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+            <div class="table-container">
+                <table id="items-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qtd.</th>
+                            <th>Valor unitário</th>
+                            <th>Total</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-body">
+                        <tr class="placeholder">
+                            <td colspan="5">Adicione os itens da festa para começar.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card card--summary">
+            <div class="summary">
+                <div>
+                    <p class="label">Evento</p>
+                    <p id="summary-event" class="value">—</p>
+                </div>
+                <div>
+                    <p class="label">Cliente</p>
+                    <p id="summary-client" class="value">—</p>
+                </div>
+                <div>
+                    <p class="label">Data</p>
+                    <p id="summary-date" class="value">—</p>
+                </div>
+                <div>
+                    <p class="label">Total estimado</p>
+                    <p id="grand-total" class="value highlight">R$ 0,00</p>
+                </div>
+            </div>
+            <button id="download-pdf" class="primary full" type="button">Gerar PDF com tabela</button>
+            <p class="hint">O PDF é baixado automaticamente com todos os itens cadastrados.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <small>TSGestion · Feito para organizar festas na Terra dos Sonhos.</small>
+    </footer>
+</body>
+</html>
